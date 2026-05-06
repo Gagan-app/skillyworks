@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Find Worker Pro</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <div class="logo">FW</div>
+      <div>
+        <h1>Find Worker Pro</h1>
+        <p>Customer ko skilled worker se connect kare</p>
+      </div>
+    </div>
+    <nav>
+      <button onclick="showPage('welcomePage')">Home</button>
+      <button onclick="showPage('aboutPage')">About</button>
+      <button onclick="showPage('helpPage')">Help</button>
+    </nav>
+  </header>
+
+  <main>
+    <section id="welcomePage" class="page active">
+      <div class="hero">
+        <div>
+          <h2>Find trusted workers near your area</h2>
+          <p>Plumber, electrician, mason, painter, driver, carpenter, mechanic aur bahut saare skilled workers.</p>
+          <div class="heroActions">
+            <button class="primary" onclick="showPage('signupPage')">Signup</button>
+            <button class="secondary" onclick="showPage('loginPage')">Login</button>
+          </div>
+        </div>
+        <div class="statsCard">
+          <h3>App Features</h3>
+          <p>✅ OTP Demo</p>
+          <p>✅ Worker Search</p>
+          <p>✅ Job Posts</p>
+          <p>✅ Search History</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="signupPage" class="page">
+      <div class="card formCard">
+        <h2>Create Account</h2>
+        <label>Select Language</label>
+        <select id="signupLang">
+          <option>English</option><option>Hindi</option><option>Punjabi</option><option>Urdu</option>
+          <option>Bengali</option><option>Tamil</option><option>Telugu</option><option>Marathi</option>
+        </select>
+
+        <label>User Name</label>
+        <input id="signupName" placeholder="Enter user name" />
+
+        <label>Create Password</label>
+        <input id="signupPassword" type="password" placeholder="Create password" />
+
+        <label>Country Code</label>
+        <select id="countryCode">
+          <option value="+91">India +91</option>
+          <option value="+1">USA +1</option>
+          <option value="+44">UK +44</option>
+          <option value="+971">UAE +971</option>
+          <option value="+92">Pakistan +92</option>
+          <option value="+880">Bangladesh +880</option>
+        </select>
+
+        <label>Mobile Number</label>
+        <input id="signupMobile" type="tel" placeholder="Mobile number" />
+
+        <button class="primary" onclick="sendOtp()">Send OTP</button>
+
+        <div id="otpBox" class="otpBox hidden">
+          <p>Your demo OTP: <b id="demoOtp"></b></p>
+          <input id="otpInput" placeholder="Enter OTP" />
+          <button class="primary" onclick="registerUser()">Verify OTP & Register ✅</button>
+        </div>
+
+        <p class="link" onclick="showPage('loginPage')">Already have account? Login</p>
+      </div>
+    </section>
+
+    <section id="loginPage" class="page">
+      <div class="card formCard">
+        <h2>Login</h2>
+        <label>Mobile Number</label>
+        <input id="loginMobile" type="tel" placeholder="Enter mobile number" />
+
+        <label>Password</label>
+        <input id="loginPassword" type="password" placeholder="Enter password" />
+
+        <button class="primary" onclick="loginUser()">Login ✅</button>
+        <p class="link" onclick="showPage('forgotPage')">Forgot Password?</p>
+        <p class="link" onclick="showPage('signupPage')">Create new account</p>
+      </div>
+    </section>
+
+    <section id="forgotPage" class="page">
+      <div class="card formCard">
+        <h2>Forgot Password</h2>
+        <label>Mobile Number</label>
+        <input id="forgotMobile" placeholder="Registered mobile number" />
+
+        <label>New Password</label>
+        <input id="newPassword" type="password" placeholder="New password" />
+
+        <button class="primary" onclick="resetPassword()">Reset Password ✅</button>
+        <p class="link" onclick="showPage('loginPage')">Back to login</p>
+      </div>
+    </section>
+
+    <section id="dashboardPage" class="page">
+      <div class="dashboard">
+        <h2 id="welcomeUser">Welcome</h2>
+        <div class="dashGrid">
+          <button class="bigBtn" onclick="showPage('findWorkerPage')">🔎 Find Workers</button>
+          <button class="bigBtn" onclick="showPage('needJobPage')">🧰 Need Job</button>
+          <button class="bigBtn" onclick="openProfile()">👤 Profile</button>
+          <button class="bigBtn" onclick="showPage('complaintPage')">📢 Complaint</button>
+          <button class="bigBtn" onclick="showPage('helpPage')">❓ Help</button>
+          <button class="bigBtn" onclick="logout()">🚪 Logout</button>
+        </div>
+      </div>
+    </section>
+
+    <section id="findWorkerPage" class="page">
+      <div class="card">
+        <h2>Search Worker</h2>
+        <div class="grid2">
+          <select id="searchSkill">
+            <option value="">Select Work Category</option>
+            <option>Plumber</option><option>Electrician</option><option>Mason / Raj Mistri</option>
+            <option>Carpenter</option><option>Painter</option><option>Welder</option>
+            <option>Driver</option><option>AC / Fridge Mechanic</option><option>Mobile Repair</option>
+            <option>Cleaner</option><option>Cook</option><option>Data Entry</option>
+          </select>
+          <input id="searchCountry" placeholder="Country" />
+          <input id="searchState" placeholder="State" />
+          <input id="searchCity" placeholder="City" />
+          <input id="searchVillage" placeholder="Village optional" />
+          <input id="searchArea" placeholder="Area / Location" />
+        </div>
+        <button class="primary" onclick="searchWorkers()">Search ✅</button>
+      </div>
+
+      <div class="listHeader">
+        <h2>Workers List</h2>
+        <button onclick="seedWorkers()">Add Demo Workers</button>
+      </div>
+      <div id="workersList" class="workerList"></div>
+    </section>
+
+    <section id="needJobPage" class="page">
+      <div class="card formCard">
+        <h2>Add Worker Post</h2>
+        <input id="workerName" placeholder="Full name" />
+        <select id="workerSkill">
+          <option value="">Select Skill Work</option>
+          <option>Plumber</option><option>Electrician</option><option>Mason / Raj Mistri</option>
+          <option>Carpenter</option><option>Painter</option><option>Welder</option>
+          <option>Driver</option><option>AC / Fridge Mechanic</option><option>Mobile Repair</option>
+          <option>Cleaner</option><option>Cook</option><option>Data Entry</option>
+        </select>
+        <input id="workerCountry" placeholder="Country" />
+        <input id="workerState" placeholder="State" />
+        <input id="workerCity" placeholder="City" />
+        <input id="workerVillage" placeholder="Village optional" />
+        <input id="workerArea" placeholder="Area / Location" />
+        <input id="workerExp" type="number" placeholder="Work experience years" />
+        <input id="workerPayment" placeholder="Payment optional e.g. ₹500/day" />
+        <label>Upload work photo</label>
+        <input id="workerPhoto" type="file" accept="image/*" />
+        <button class="primary" onclick="addWorkerPost()">Post Add ✅</button>
+      </div>
+
+      <h2>My Posts</h2>
+      <div id="myPosts" class="workerList"></div>
+    </section>
+
+    <section id="profilePage" class="page">
+      <div class="card">
+        <h2>Profile</h2>
+        <div id="profileInfo"></div>
+        <h3>Customer Search History</h3>
+        <div id="historyList"></div>
+      </div>
+    </section>
+
+    <section id="helpPage" class="page">
+      <div class="card">
+        <h2>Help</h2>
+        <p>Signup karo, OTP verify karo, login karo. Customer Find Workers se worker search kar sakta hai. Worker Need Job se apna post add kar sakta hai.</p>
+      </div>
+    </section>
+
+    <section id="complaintPage" class="page">
+      <div class="card formCard">
+        <h2>Any Complaint</h2>
+        <input id="complaintName" placeholder="Your name" />
+        <input id="complaintMobile" placeholder="Mobile number" />
+        <textarea id="complaintText" placeholder="Write complaint"></textarea>
+        <button class="primary" onclick="saveComplaint()">Submit Complaint ✅</button>
+      </div>
+    </section>
+
+    <section id="aboutPage" class="page">
+      <div class="card">
+        <h2>About</h2>
+        <p>Find Worker Pro ek local service platform demo website hai jahan customer nearby skilled worker dhoond sakte hain.</p>
+      </div>
+    </section>
+
+    <section id="termsPage" class="page">
+      <div class="card">
+        <h2>Terms and Conditions</h2>
+        <p>Ye demo app hai. Real business use ke liye admin verification, real OTP, privacy policy aur worker document verification add karna zaruri hai.</p>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <button onclick="showPage('aboutPage')">About</button>
+    <button onclick="showPage('helpPage')">Help</button>
+    <button onclick="showPage('complaintPage')">Complaint</button>
+    <button onclick="showPage('termsPage')">Terms & Conditions</button>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
